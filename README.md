@@ -1,4 +1,6 @@
-# Build your own firmware
+# Keight hardware reference
+
+Everything you need to write custom firmware for Keight: MCU, parts, pin map and expansion header.
 
 ## MCU
 
