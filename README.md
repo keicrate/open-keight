@@ -2,14 +2,6 @@
 Everything you need to write custom firmware for Keight: MCU, parts, pin map and expansion header.
 Use it to build a synth, a MIDI controller, a game console or anything else these parts can do.
 
-## MCU
-
-- MCU module is a Waveshare RP2350-Zero: RP2350A, 4 MB flash, USB for power and programming.
-- Pico SDK board name: `waveshare_rp2350_zero`.
-- The **BOOT** button is reachable to the user. Hold it while plugging in USB to enter the ROM bootloader.
-- Copy a UF2 onto the bootloader drive to run your own firmware. 
-- To return to factory Keight see [Restoring factory Keight](#restoring-factory-keight).
-
 ## Components
 
 - **8 tactile switches.** One GPIO each, active-low, use the internal pull-up.
@@ -17,6 +9,12 @@ Use it to build a synth, a MIDI controller, a game console or anything else thes
 - **OLED.** 128×32 SSD1306 on I2C1.
 - **Line out.** PCM5102 I2S DAC, stereo signed 16-bit, 48 kHz.
 - **Pad LEDs.** Eight SK6812 MINI-E, one under each pad, single data wire on GP13. Color order GRB, WS2812 timing.
+
+## MCU
+
+- MCU module is a Waveshare RP2350-Zero: RP2350A, 4 MB flash, USB for power and programming.
+- Pico SDK board name: `waveshare_rp2350_zero`.
+
 
 ## Pin map
 
@@ -51,6 +49,23 @@ Five through-hole pads under the shell, offered if you want to build hardware on
 - **3.3V** and **GND**
 - **GP26** and **GP27** — GPIO, analog in (ADC0 / ADC1), I2C, or UART.
 - **GP0** — (UART0 TX / I2C0 SDA among other functions).
+
+## Loading your firmware
+
+This writes `my_firmware.uf2` and keeps it selected after you unplug:
+
+```cmake
+pico_add_extra_outputs(my_firmware)
+pico_set_binary_version(my_firmware MAJOR 2)
+```
+
+The first time, hold BOOT, plug in USB, and copy the UF2 onto the `RP2350` drive. 
+
+Once your firmware is running, reload via command line alone:
+
+```bash
+picotool load -f -x my_firmware.uf2
+```
 
 ## Restoring factory Keight
 
